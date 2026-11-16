@@ -1,0 +1,5 @@
+packages:
+  - packages/*
+  - play
+catalog:
+  vue: "^3.5.42"
