@@ -3,7 +3,8 @@
   "private": true,
   "main": "index.js",
   "scripts": {
-    "dev": "vite"
+    "dev": "vite",
+    "postinstall": "node ./scripts/init.mjs"
   },
   "dependencies": {
     "element-plus": "catalog:",

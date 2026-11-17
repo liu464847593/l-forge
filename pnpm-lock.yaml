@@ -112,9 +112,20 @@ importers:
         specifier: 'catalog:'
         version: 3.5.45(typescript@6.0.3)
 
-  packages/hooks: {}
+  packages/hooks:
+    dependencies:
+      '@l-forge/components':
+        specifier: workspace:*
+        version: link:../components
+      vue:
+        specifier: 'catalog:'
+        version: 3.5.45(typescript@6.0.3)
 
-  packages/utils: {}
+  packages/utils:
+    dependencies:
+      vue:
+        specifier: 'catalog:'
+        version: 3.5.45(typescript@6.0.3)
 
   play:
     dependencies:

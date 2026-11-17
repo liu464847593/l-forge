@@ -1,15 +1,20 @@
-import { createApp } from 'vue'
+import { createApp, type Component } from 'vue'
 import { createPinia } from 'pinia'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 
-import App from './App.vue'
-// import router from './router'
+;(async () => {
+  const apps = import.meta.glob<true, string, () => Promise<{ default: Component }>>('./src/*.vue')
+  const name = location.pathname.replace(/^\//, '') || 'App'
+  const file = apps[`./src/${name}.vue`]
+  if (!file) {
+    location.pathname = 'App'
+    return
+  }
+  const App = (await file()).default
+  const app = createApp(App)
+  app.use(createPinia())
+  app.use(ElementPlus)
 
-const app = createApp(App)
-
-app.use(createPinia())
-// app.use(router)
-
-app.use(ElementPlus)
-app.mount('#app')
+  app.mount('#play')
+})()
