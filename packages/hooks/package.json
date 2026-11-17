@@ -1,0 +1,12 @@
+{
+  "name": "@l-forge/hooks",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "module": "index.ts",
+  "peerDependencies": {
+    "vue": "catalog:"
+  },
+  "dependencies": {
+    "@l-forge/components": "workspace:*"
+  }
+}
