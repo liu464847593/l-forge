@@ -6,7 +6,7 @@
     "dev": "vite"
   },
   "dependencies": {
-    "element-plus": "^2.14.8",
+    "element-plus": "catalog:",
     "vue": "catalog:",
     "pinia": "^4.0.3",
     "vue-router": "^5.3.1"
