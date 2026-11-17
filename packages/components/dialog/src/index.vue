@@ -20,15 +20,11 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref, toRefs } from 'vue'
+import { reactive, ref } from 'vue'
 import { ElDialog } from 'element-plus'
 
-const props = defineProps({
-  id: { type: String, default: '' },
+defineProps({
   title: { type: String, default: '弹窗标题' },
-  isResizable: { type: Boolean, default: true },
-  // 是否显示最小化按钮
-  canMinimize: { type: Boolean, default: false },
   footer: {
     type: Boolean,
     default: false,
@@ -44,11 +40,9 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['confirm', 'close', 'vanish'])
-const { id } = toRefs(props)
 const state = reactive({
   loading: false,
 })
-const dialogRef = ref<HTMLElement>()
 
 const visible = ref(false)
 
