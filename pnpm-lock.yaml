@@ -24,6 +24,9 @@ importers:
       '@l-forge/components':
         specifier: workspace:*
         version: link:packages/components
+      '@l-forge/hooks':
+        specifier: workspace:*
+        version: link:packages/hooks
       '@l-forge/utils':
         specifier: workspace:*
         version: link:packages/utils
@@ -108,6 +111,8 @@ importers:
       vue:
         specifier: 'catalog:'
         version: 3.5.45(typescript@6.0.3)
+
+  packages/hooks: {}
 
   packages/utils: {}
 
