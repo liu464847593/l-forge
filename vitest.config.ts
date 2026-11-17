@@ -1,14 +1,15 @@
-import { fileURLToPath } from 'node:url'
-import { mergeConfig, defineConfig, configDefaults } from 'vitest/config'
-import viteConfig from './play/vite.config.ts'
-
-export default mergeConfig(
-  viteConfig,
-  defineConfig({
-    test: {
-      environment: 'jsdom',
-      exclude: [...configDefaults.exclude, 'e2e/**'],
-      root: fileURLToPath(new URL('./', import.meta.url)),
+import { defineConfig } from 'vitest/config'
+import Vue from '@vitejs/plugin-vue'
+import VueJsx from '@vitejs/plugin-vue-jsx'
+export default defineConfig({
+  plugins: [Vue(), VueJsx()],
+  test: {
+    name: 'unit',
+    environment: 'jsdom',
+    reporters: ['default'],
+    coverage: {
+      reporter: ['text'],
+      exclude: ['play/**', 'scripts/**'],
     },
-  }),
-)
+  },
+})
