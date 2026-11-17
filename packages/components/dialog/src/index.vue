@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { ElDialog } from 'element-plus'
+import { ElDialog, ElButton } from 'element-plus'
 
 defineProps({
   title: { type: String, default: '弹窗标题' },

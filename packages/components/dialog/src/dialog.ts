@@ -2,6 +2,7 @@ import { createVNode, isRef, render } from 'vue'
 import type { AppContext } from 'vue'
 import DialogConstructor from './index.vue'
 import { isNotEmpty } from '@l-forge/utils'
+import type { MoDialogOptions } from './types'
 
 const dialogInstance = new Map()
 const genContainer = () => {
@@ -43,7 +44,7 @@ const showDialog = (options: any, appContext?: AppContext | null) => {
   dialogInstance.set(options.id, instance)
   return instance
 }
-const Dialog = (options: any, appContext?: AppContext | null) => {
+const Dialog = (options: MoDialogOptions, appContext?: AppContext | null) => {
   if (dialogInstance.has(options.id)) {
     return dialogInstance.get(options.id)
   }
