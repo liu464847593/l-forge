@@ -18,6 +18,8 @@
     "vue": "catalog:"
   },
   "devDependencies": {
+    "@l-forge/components": "workspace:*",
+    "@l-forge/utils": "workspace:*",
     "@tsconfig/node24": "^24.0.5",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^24.13.4",
@@ -36,6 +38,7 @@
     "npm-run-all2": "^9.0.3",
     "oxlint": "~1.82.0",
     "prettier": "3.9.6",
+    "sass-embedded": "^1.108.2",
     "typescript": "~6.0.0",
     "vitest": "^4.1.11",
     "vue-eslint-parser": "^10.4.1",
