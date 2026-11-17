@@ -1,0 +1,11 @@
+{
+  "name": "@l-forge/components",
+  "version": "1.0.0",
+  "description": "all components",
+  "main": "index.ts",
+  "module": "index.ts",
+  "peerDependencies": {
+    "vue": "catalog:",
+    "element-plus": "catalog:"
+  }
+}
