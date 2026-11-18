@@ -3,7 +3,9 @@
   "include": [
     "play/env.d.ts",
     "play/**/*",
-    "play/**/*.vue"
+    "play/**/*.vue",
+    "packages/**/*",
+    "packages/**/*.vue"
   ],
   "exclude": [
     "play/**/__tests__/*"
@@ -14,7 +16,7 @@
 
     // Path mapping for cleaner imports.
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./play/src/*"]
     },
 
     // `vue-tsc --build` produces a .tsbuildinfo file for incremental type-checking.

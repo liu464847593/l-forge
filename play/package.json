@@ -7,12 +7,15 @@
     "postinstall": "node ./scripts/init.mjs"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "catalog:",
     "element-plus": "catalog:",
-    "vue": "catalog:",
     "pinia": "^4.0.3",
+    "vue": "catalog:",
     "vue-router": "^5.3.1"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "@vitejs/plugin-vue-jsx": "catalog:",
     "vite": "^8.2.2",
     "vite-plugin-vue-devtools": "^8.2.1"
   }
