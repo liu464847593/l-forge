@@ -6,6 +6,7 @@
   "module": "index.ts",
   "peerDependencies": {
     "vue": "catalog:",
-    "element-plus": "catalog:"
+    "element-plus": "catalog:",
+    "@element-plus/icons-vue": "catalog:"
   }
 }
