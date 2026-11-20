@@ -58,6 +58,10 @@ export default defineConfig({
     rolldownOptions: {
       // 只外部化 peer 依赖；@l-forge/* 必须内联进产物（子包不单独发布）
       external: [/^vue$/, /^element-plus(\/.*)?$/, /^@element-plus\/icons-vue$/],
+      // 关掉 rolldown 的插件耗时报告（默认 true 会打印 PLUGIN_TIMINGS）
+      checks: {
+        bundlerTimings: false,
+      },
       output: {
         exports: 'named',
       },
