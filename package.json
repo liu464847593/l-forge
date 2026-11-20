@@ -1,12 +1,10 @@
 {
-  "name": "l-forge-monorepo",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.6.5",
   "scripts": {
     "dev": "pnpm -C play dev",
-    "build": "run-s type-check build:lib build:play",
-    "build:lib": "vite build --config packages/l-forge/vite.config.ts",
+    "build": "pnpm -C packages/l-forge build",
     "build:play": "pnpm -C play build",
     "preview": "pnpm -C play preview",
     "test:unit": "vitest",
@@ -47,7 +45,6 @@
     "sass-embedded": "^1.108.2",
     "typescript": "~6.0.0",
     "unplugin-dts": "latest",
-    "vite": "catalog:",
     "vitest": "^4.1.11",
     "vue-eslint-parser": "^10.4.1",
     "vue-tsc": "^3.3.11"

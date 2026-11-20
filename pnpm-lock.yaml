@@ -111,9 +111,6 @@ importers:
       unplugin-dts:
         specifier: latest
         version: 1.1.2(@microsoft/api-extractor@7.60.1(@types/node@24.19.2))(@vue/language-core@3.3.14)(rolldown@1.2.19)(typescript@6.0.3)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
-      vite:
-        specifier: 'catalog:'
-        version: 8.3.8(@types/node@24.19.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)
       vitest:
         specifier: ^4.1.11
         version: 4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(jsdom@30.1.3)(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2))
@@ -156,6 +153,10 @@ importers:
       vue:
         specifier: 'catalog:'
         version: 3.5.45(typescript@6.0.3)
+    devDependencies:
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.8(@types/node@24.19.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)
 
   packages/utils:
     dependencies:
@@ -171,9 +172,6 @@ importers:
       element-plus:
         specifier: 'catalog:'
         version: 2.14.8(vue@3.5.45(typescript@6.0.3))
-      l-forge:
-        specifier: workspace:*
-        version: link:../packages/l-forge
       pinia:
         specifier: ^4.0.3
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.45(typescript@6.0.3))

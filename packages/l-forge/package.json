@@ -32,6 +32,9 @@
     "element-plus": "catalog:",
     "@element-plus/icons-vue": "catalog:"
   },
+  "devDependencies": {
+    "vite": "catalog:"
+  },
   "engines": {
     "node": ">=20.19.0"
   }
