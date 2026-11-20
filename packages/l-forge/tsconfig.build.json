@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.app.json",
+  "include": ["index.ts", "../components/**/*", "../hooks/**/*", "../utils/**/*"],
+  "exclude": ["**/__tests__/**", "**/dist/**"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    // 公共根目录 = packages/，产物结构为 dist/components、dist/hooks、dist/utils、dist/l-forge
+    "rootDir": "..",
+    "paths": {
+      "@l-forge/components": ["../components"],
+      "@l-forge/hooks": ["../hooks"],
+      "@l-forge/utils": ["../utils"]
+    },
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": true
+  }
+}

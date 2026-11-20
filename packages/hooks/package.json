@@ -8,5 +8,6 @@
   },
   "dependencies": {
     "@l-forge/components": "workspace:*"
-  }
+  },
+  "private": true
 }
