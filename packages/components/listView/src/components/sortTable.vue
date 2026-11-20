@@ -118,8 +118,5 @@ watch(
 .operate_button {
   width: 100%;
   margin-bottom: 10px;
-  background-color: var(--main-bg-color);
-  color: #ffffff;
-  border-color: #4e4e4e;
 }
 </style>

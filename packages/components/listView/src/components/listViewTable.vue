@@ -319,14 +319,4 @@ defineExpose({
 .setting {
   cursor: pointer;
 }
-:global(.drawer-table-header) {
-  padding: 10px 20px;
-  margin-bottom: 0;
-  background-color: var(--main-bg-color);
-  color: #ffffff;
-}
-:global(.drawer-table-body) {
-  color: #ffffff;
-  background-color: var(--main-bg-color);
-}
 </style>
