@@ -73,10 +73,12 @@ watch(
     <!--  </div>-->
 
     <div class="container-wrapper">
-      <div v-for="item in header" :key="item.prop" class="container">
-        <div class="container__name">{{ item.label }}</div>
-        <el-switch v-model="item.show" />
-      </div>
+      <template v-for="item in header">
+        <div v-if="item.prop !== 'selection'" :key="item.prop" class="container">
+          <div class="container__name">{{ item.label }}</div>
+          <el-switch v-model="item.show" />
+        </div>
+      </template>
     </div>
 
     <div class="operate-wrapper">
