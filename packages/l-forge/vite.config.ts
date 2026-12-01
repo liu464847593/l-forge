@@ -48,6 +48,8 @@ export default defineConfig({
     sourcemap: true,
     // 库不压缩，压缩交给使用方的 bundler，便于排查问题
     minify: false,
+    // 压缩css
+    cssMinify: 'lightningcss',
     emptyOutDir: true,
     lib: {
       entry: path.resolve(dir, 'index.ts'),
