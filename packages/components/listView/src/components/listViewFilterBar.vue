@@ -1,39 +1,117 @@
 <script setup lang="ts">
 import { MoForm, type FormItem } from '@l-forge/components'
-import { type Component, type VNode, withDefaults } from 'vue'
-import { type ButtonType } from 'element-plus'
-
-interface FilterButton {
-  label: string
-  onClick: () => void
-  render?: () => VNode
-  loading?: boolean
-  type?: ButtonType
-  icon?: string | Component
-}
+import {
+  computed,
+  onMounted,
+  ref,
+  useTemplateRef,
+  withDefaults,
+} from 'vue'
+import type { FilterButton } from '../types'
+import { isEmpty } from '@l-forge/utils'
 
 const props = withDefaults(
   defineProps<{
     filterButtons?: FilterButton[]
     filterFields?: FormItem[]
+    /**
+     * 查询按钮 loading，由父级（listView.vue）控制，避免重复提交
+     */
+    queryLoading?: boolean
   }>(),
   {
     filterButtons: () => [],
     filterFields: () => [],
+    queryLoading: false,
   },
 )
+
+/**
+ * 对外事件：查询 / 重置（由 listView.vue 统一转成表格刷新）
+ */
+const emit = defineEmits<{
+  (e: 'search'): void
+  (e: 'reset'): void
+}>()
 
 const filterModel = defineModel('filterModel', {
   type: Object,
   default: () => ({}),
 })
+
+/**
+ * 表单实例引用
+ */
+const formRef = useTemplateRef<InstanceType<typeof MoForm>>('formRef')
+
+/**
+ * 初始值快照：重置时用于判断「清空」还是「恢复初值」
+ */
+const initialValues = ref<Record<string, any>>({})
+
+/**
+ * 记录初始值（以组件挂载时的外部值为初始值）
+ */
+const snapshotInitialValues = () => {
+  const snapshot: Record<string, any> = {}
+  props.filterFields.forEach((field) => {
+    snapshot[field.prop] = filterModel.value?.[field.prop]
+  })
+  initialValues.value = snapshot
+}
+onMounted(snapshotInitialValues)
+
+/**
+ * 是否存在校验规则：存在才需要在查询前校验
+ */
+const hasRules = computed(() =>
+  props.filterFields.some((field) => !!field.rules?.length),
+)
+
+/**
+ * 查询：有 rules 先校验，校验不通过则中止，不发查询
+ */
+const handleSearch = async () => {
+  if (hasRules.value) {
+    // MoForm.validate 返回 Promise<unknown>，用 !== true 判定，避免 TS 报错
+    const valid = await formRef.value?.validate()
+    if (valid !== true) return
+  }
+  emit('search')
+}
+
+/**
+ * 重置：初始值为空则清空，否则恢复初始值；随后抛出 reset 事件
+ */
+const handleReset = () => {
+  // 还原 Element Plus 记录的初值 + 清除校验状态
+  formRef.value?.resetFields()
+
+  // 按规则显式写回 model
+  props.filterFields.forEach((field) => {
+    const initial = initialValues.value[field.prop]
+    if (isEmpty(initial)) {
+      // 初始为空 → 清空
+      if (field.prop in filterModel.value) {
+        filterModel.value[field.prop] = undefined
+      }
+    } else {
+      // 初始非空 → 恢复初始值
+      filterModel.value[field.prop] = initial
+    }
+  })
+
+  emit('reset')
+}
 </script>
 
 <template>
   <div class="mo-filter">
     <div class="mo-filter-actions">
-      <el-button type="primary">查询</el-button>
-      <el-button>重置</el-button>
+      <el-button type="primary" :loading="queryLoading" @click="handleSearch">
+        查询
+      </el-button>
+      <el-button :disabled="queryLoading" @click="handleReset">重置</el-button>
     </div>
 
     <div class="mo-filter-buttons">

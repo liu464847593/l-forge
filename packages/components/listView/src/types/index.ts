@@ -1,5 +1,5 @@
-import type { VNode } from 'vue'
-import type { TableColumnCtx } from 'element-plus'
+import type { VNode, Component } from 'vue'
+import type { TableColumnCtx, ButtonType } from 'element-plus'
 
 type DefaultRow = Record<PropertyKey, any>
 export type TableColumn<T extends DefaultRow = DefaultRow> = {
@@ -28,3 +28,11 @@ export interface RequestParams {
   currentPage: number
 }
 
+export interface FilterButton {
+  label: string
+  onClick: () => void
+  render?: () => VNode
+  loading?: boolean
+  type?: ButtonType
+  icon?: string | Component
+}
