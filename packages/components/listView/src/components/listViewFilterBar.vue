@@ -110,9 +110,9 @@ const handleReset = () => {
         <el-button
           v-else
           :loading="button.loading"
-          @click="() => button.onClick()"
           :type="button.type"
           :icon="button.icon"
+          @click="() => button.onClick()"
         >
           {{ button.label }}
         </el-button>

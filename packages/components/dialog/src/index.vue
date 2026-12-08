@@ -10,7 +10,7 @@
       <slot></slot>
     </div>
 
-    <template #footer v-if="footer">
+    <template v-if="footer" #footer>
       <div class="dialog-footer">
         <el-button v-if="showCancelButton" @click="cancel">取消</el-button>
         <el-button :loading="state.loading" @click="confirm">{{ confirmButtonText }}</el-button>

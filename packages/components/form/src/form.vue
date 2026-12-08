@@ -17,6 +17,7 @@ const model = defineModel<Model>({
 const attrs = useAttrs()
 const props = withDefaults(defineProps<Props>(), {
   formItems: () => [],
+  labelWidth: '',
 })
 const formRef = ref<InstanceType<typeof ElForm>>()
 
@@ -44,7 +45,7 @@ const renderComponent = (item: FormItem) => {
   }
   if (!item.type) return
 
-  const componentProps = { ...(item.componentProps || {}) }
+  const componentProps = { ...item.componentProps }
   const options = unref(item.options) || []
   let disabled = componentProps.disabled
   if (typeof componentProps.disabled === 'function') {
