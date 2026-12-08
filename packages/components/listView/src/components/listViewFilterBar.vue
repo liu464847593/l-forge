@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { MoForm, type FormItem } from '@l-forge/components'
-import {
-  computed,
-  onMounted,
-  ref,
-  useTemplateRef,
-  withDefaults,
-} from 'vue'
+import { computed, onMounted, ref, useTemplateRef, withDefaults } from 'vue'
 import type { FilterButton } from '../types'
 import { isEmpty } from '@l-forge/utils'
 
@@ -64,9 +58,7 @@ onMounted(snapshotInitialValues)
 /**
  * 是否存在校验规则：存在才需要在查询前校验
  */
-const hasRules = computed(() =>
-  props.filterFields.some((field) => !!field.rules?.length),
-)
+const hasRules = computed(() => props.filterFields.some((field) => !!field.rules?.length))
 
 /**
  * 查询：有 rules 先校验，校验不通过则中止，不发查询
@@ -108,9 +100,7 @@ const handleReset = () => {
 <template>
   <div class="mo-filter">
     <div class="mo-filter-actions">
-      <el-button type="primary" :loading="queryLoading" @click="handleSearch">
-        查询
-      </el-button>
+      <el-button type="primary" :loading="queryLoading" @click="handleSearch"> 查询 </el-button>
       <el-button :disabled="queryLoading" @click="handleReset">重置</el-button>
     </div>
 

@@ -5,10 +5,4 @@ export interface FormOption extends Record<string, unknown> {
   children?: FormOption[]
 }
 export type FormType =
-  | 'input'
-  | 'select'
-  | 'radio'
-  | 'cascader'
-  | 'timePicker'
-  | 'inputNumber'
-  | 'dateTimePicker'
+  'input' | 'select' | 'radio' | 'cascader' | 'timePicker' | 'inputNumber' | 'dateTimePicker'

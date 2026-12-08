@@ -1,16 +1,7 @@
 {
   "extends": "@vue/tsconfig/tsconfig.dom.json",
-  "include": [
-    "play/env.d.ts",
-    "play/**/*",
-    "play/**/*.vue",
-    "packages/**/*",
-    "packages/**/*.vue"
-  ],
-  "exclude": [
-    "play/**/__tests__/*",
-    "packages/*/vite.config.ts"
-  ],
+  "include": ["play/env.d.ts", "play/**/*", "play/**/*.vue", "packages/**/*", "packages/**/*.vue"],
+  "exclude": ["play/**/__tests__/*", "packages/*/vite.config.ts"],
   "compilerOptions": {
     // Extra safety for array and object lookups, but may have false positives.
     "noUncheckedIndexedAccess": true,

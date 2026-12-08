@@ -17,7 +17,6 @@ export type TableColumn<T extends DefaultRow = DefaultRow> = {
   show?: boolean
 } & Partial<TableColumnCtx<T>>
 
-
 export interface RequestResult {
   items: Record<string, any>[]
   total: number
