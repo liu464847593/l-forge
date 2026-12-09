@@ -3,22 +3,24 @@ import { useAttrs, ref, unref, defineModel, Transition } from 'vue'
 import type { FormItem } from './types'
 import type { ElForm } from 'element-plus'
 import { MoFormGenerate } from '@l-forge/components/formGenerate'
-interface Props {
-  formItems?: FormItem[]
-  labelWidth?: string | number
-}
-interface Model {
+
+const model = defineModel<{
   [key: string]: any
-}
-const model = defineModel<Model>({
+}>({
   default: () => ({}),
   required: true,
 })
 const attrs = useAttrs()
-const props = withDefaults(defineProps<Props>(), {
-  formItems: () => [],
-  labelWidth: '',
-})
+const props = withDefaults(
+  defineProps<{
+    formItems?: FormItem[]
+    labelWidth?: string | number
+  }>(),
+  {
+    formItems: () => [],
+    labelWidth: '',
+  },
+)
 const formRef = ref<InstanceType<typeof ElForm>>()
 
 /**
