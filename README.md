@@ -1,96 +1,44 @@
 # l-forge
 
-This template should help get you started developing with Vue 3 in Vite.
+基于 **Vue 3 + Element Plus + TypeScript** 的中后台组件与工具库，以 pnpm monorepo 组织，构建后以**单包** `l-forge` 发布。
 
-## Recommended IDE Setup
+- 组件前缀统一为 `Mo`（`MoListView` / `MoForm` / `MoDialog` / `MoFormGenerate`）
+- 只发布 `l-forge` 一个包，内部子包 `@l-forge/components` / `@l-forge/hooks` / `@l-forge/utils` 在构建时内联进产物
+- `vue` / `element-plus` / `@element-plus/icons-vue` 作为 peerDependencies，由使用方提供
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## 目录结构
 
-## Recommended Browser Setup
+```
+l-forge
+├── packages
+│   ├── l-forge          # 唯一发布包（入口 / 打包配置 / 类型合并）
+│   ├── components       # 组件（private）
+│   │   ├── dialog       # MoDialog
+│   │   ├── form         # MoForm
+│   │   ├── formGenerate # MoFormGenerate
+│   │   └── listView     # MoListView
+│   ├── hooks            # useDialog 等组合式函数（private）
+│   └── utils            # isEmpty / isNotEmpty 等工具（private）
+├── play                 # 本地调试应用（vite dev）
+└── package.json         # 根脚本、工作区配置
+```
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## 环境要求
 
-## Type Support for `.vue` Imports in TS
+- Node.js `^22.18.0 || >=24.12.0`
+- pnpm `10.6.5`（`packageManager` 已声明，corepack 开启后会自动切换）
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## 打包（单包发布）
-
-只有 `packages/l-forge` 会发布，内部包 `components` / `hooks` / `utils` 在构建时
-被**内联**进产物（不 external），消费方只需安装 `l-forge` 一个包。
+## 快速开始
 
 ```bash
-pnpm build:lib   # 产物在 packages/l-forge/dist
-```
-
-产物：
-
-```
-dist/index.mjs   # 单文件 ESM
-dist/index.cjs   # 单文件 CJS
-dist/style.css   # 所有组件样式合并
-dist/index.d.ts  # 类型声明（由 unplugin-dts 生成）
-```
-
-消费方：
-
-```ts
-import { MoDialog, MoListView, useDialog } from 'l-forge'
-import 'element-plus/dist/index.css' // element-plus 官方样式
-import 'l-forge/style.css' // l-forge 组件样式
-```
-
-`vue` / `element-plus` / `@element-plus/icons-vue` 是 peerDependencies，由使用方提供。
-
-### 几个关键配置（`packages/l-forge/vite.config.ts`）
-
-| 配置                                                           | 作用                                                                        |
-| -------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `external` 只含 `vue`/`element-plus`/`@element-plus/icons-vue` | `@l-forge/*` 必须内联，否则消费方装不到子包                                 |
-| `unpluginDts({ bundleTypes: true })`                           | 用 api-extractor 把类型合并成**单个** `dist/index.d.ts`（自包含）           |
-| `unpluginDts({ processor: 'vue' })`                            | 必须显式指定：自动探测只看 include 里有没有 `.vue` 字面量，目录通配探测不到 |
-| `tsconfig.build.json` 的 `rootDir: ".."`                       | 公共根目录锚定到 `packages/`，否则子包 d.ts 会落到 outDir 外被丢弃          |
-| `tsconfig.build.json` 的 `paths`                               | 告诉 TS / api-extractor 内部包怎么解析（目标不带 `.ts` 扩展名）             |
-
-> `bundleTypes` 依赖 `@microsoft/api-extractor`（已在 devDependencies），它把
-> `dist/l-forge/index.d.ts` 里的 `export * from '../components'` 等引用全部内联，
-> 最终产物里不会残留任何 `@l-forge/*` 裸模块名。
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+# 安装依赖
 pnpm install
-```
 
-### Compile and Hot-Reload for Development
-
-```sh
+# 启动本地调试应用（play 目录，默认入口 play/src/App.vue）
 pnpm dev
+# 访问 http://localhost:5173
 ```
 
-### Type-Check, Compile and Minify for Production
-
-```sh
-pnpm build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
+`play` 采用「按路径加载页面」的方式：`play/src/App.vue` 是默认入口，
+访问 `/ListView` 即加载 `play/src/ListView.vue`（文件名与路由一一对应）。
+新增示例页只需在 `play/src/` 下新建同名 `.vue` 文件，无需改路由配置。
