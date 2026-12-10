@@ -98,10 +98,12 @@ const handleReset = () => {
 </script>
 
 <template>
-  <div class="mo-filter">
+  <div class="mo-filter clearfix">
     <div class="mo-filter-actions">
       <el-button type="primary" :loading="queryLoading" @click="handleSearch">查询</el-button>
-      <el-button :disabled="queryLoading" @click="handleReset">重置</el-button>
+      <el-button v-if="filterFields?.length !== 0" :disabled="queryLoading" @click="handleReset">
+        重置
+      </el-button>
     </div>
 
     <div class="mo-filter-buttons">
@@ -126,6 +128,13 @@ const handleReset = () => {
 </template>
 
 <style scoped lang="scss">
+.clearfix::after {
+  content: '';
+  display: block;
+  clear: both;
+  visibility: hidden;
+  height: 0;
+}
 .mo-filter-buttons {
   float: left;
   .el-button:last-child {
@@ -135,9 +144,11 @@ const handleReset = () => {
 .mo-filter-fields {
   :deep(.el-form--inline .el-form-item) {
     margin-right: 12px;
+    margin-bottom: 12px;
   }
 }
 .mo-filter-actions {
   float: right;
+  margin-bottom: 12px;
 }
 </style>
