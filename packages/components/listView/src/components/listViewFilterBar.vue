@@ -61,14 +61,22 @@ onMounted(snapshotInitialValues)
 const hasRules = computed(() => props.filterFields.some((field) => !!field.rules?.length))
 
 /**
- * 查询：有 rules 先校验，校验不通过则中止，不发查询
+ * 校验筛选表单：存在 rules 时才校验
+ * @returns 是否校验通过
  */
-const handleSearch = async () => {
+const validate = async (): Promise<boolean> => {
   if (hasRules.value) {
-    // MoForm.validate 返回 Promise<unknown>，用 !== true 判定，避免 TS 报错
+    // MoForm.validate 返回 Promise<unknown>，用 === true 判定，避免 TS 报错
     const valid = await formRef.value?.validate()
-    if (valid !== true) return
+    return valid === true
   }
+  return true
+}
+
+/**
+ * 查询：仅抛出事件，校验与请求统一由 listView 处理
+ */
+const handleSearch = () => {
   emit('search')
 }
 
@@ -95,6 +103,13 @@ const handleReset = () => {
 
   emit('reset')
 }
+
+/**
+ * 对外暴露：供 listView 复用筛选表单校验
+ */
+defineExpose({
+  validate,
+})
 </script>
 
 <template>
