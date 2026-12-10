@@ -1,5 +1,5 @@
 <script setup lang="tsx">
-import { useAttrs, ref, unref, defineModel, Transition } from 'vue'
+import { useAttrs, ref, unref, Transition } from 'vue'
 import type { FormItem } from './types'
 import type { ElForm } from 'element-plus'
 import { MoFormGenerate } from '@l-forge/components/formGenerate'

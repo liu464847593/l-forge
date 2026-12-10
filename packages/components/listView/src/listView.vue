@@ -3,7 +3,7 @@ import ListViewTable from './components/listViewTable.vue'
 import ListViewFilterBar from './components/listViewFilterBar.vue'
 import type { FilterButton, RequestParams, RequestResult } from './types'
 import type { FormItem } from '@l-forge/components'
-import { ref, useTemplateRef, withDefaults } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 
 /**
  * 筛选模型：显式声明，避免通过 $attrs 透传到 el-table（非法 DOM 属性）

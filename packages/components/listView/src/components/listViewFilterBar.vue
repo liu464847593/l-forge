@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { MoForm, type FormItem } from '@l-forge/components'
-import { computed, onMounted, ref, useTemplateRef, withDefaults } from 'vue'
+import { computed, onMounted, ref, useTemplateRef } from 'vue'
 import type { FilterButton } from '../types'
 import { isEmpty } from '@l-forge/utils'
 
@@ -100,7 +100,7 @@ const handleReset = () => {
 <template>
   <div class="mo-filter">
     <div class="mo-filter-actions">
-      <el-button type="primary" :loading="queryLoading" @click="handleSearch"> 查询 </el-button>
+      <el-button type="primary" :loading="queryLoading" @click="handleSearch">查询</el-button>
       <el-button :disabled="queryLoading" @click="handleReset">重置</el-button>
     </div>
 
