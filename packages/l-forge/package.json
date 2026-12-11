@@ -1,6 +1,6 @@
 {
   "name": "l-forge",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "l-forge: 基于 Vue3 + Element Plus 的组件与工具库",
   "type": "module",
   "main": "./dist/index.js",
